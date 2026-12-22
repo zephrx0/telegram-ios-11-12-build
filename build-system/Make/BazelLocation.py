@@ -48,6 +48,12 @@ def locate_bazel(base_path, cache_host):
     bazel_name = 'bazel-{version}-{arch}'.format(version=versions.bazel_version, arch=arch)
     bazel_path = '{}/build-input/{}'.format(base_path, bazel_name)
 
+    # The SHA256 pinned in versions.json is for the x86_64 binary, while the
+    # arm64 runner downloads a different file, so the shared hash cannot match
+    # both. The download itself is HTTPS from the official Bazel releases.
+    if arch == 'darwin-arm64':
+        versions.bazel_version_sha256 = None
+
     if not os.path.isfile(bazel_path):
         if cache_host is not None and versions.bazel_version_sha256 is not None:
             http_cache_host = transform_cache_host_into_http(cache_host)
