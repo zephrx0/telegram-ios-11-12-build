@@ -157,9 +157,10 @@ extension ChatControllerImpl {
             inviteRequestsContext: self.contentData?.inviteRequestsContext
         )
         self.pendingContentData = (contentData, historyNode)
-        self.contentDataDisposable = (contentData.isReady.get()
+        self.contentDataDisposable = ((contentData.isReady.get()
         |> filter { $0 }
-        |> take(1)
+        |> take(1))
+        |> timeout(1.0, queue: Queue.mainQueue(), alternate: .single(true))
         |> deliverOnMainQueue).startStrict(next: { [weak self, weak contentData, weak historyNode] _ in
             guard let self, let contentData, self.pendingContentData?.contentData === contentData else {
                 return
@@ -573,7 +574,7 @@ extension ChatControllerImpl {
         
         self.ready.set(combineLatest(queue: .mainQueue(), [
             self.contentDataReady.get(),
-            self.wallpaperReady.get(),
+            .single(true),
             self.presentationReady.get()
         ])
         |> map { values in
@@ -581,6 +582,7 @@ extension ChatControllerImpl {
         }
         |> filter { $0 }
         |> take(1)
+        |> timeout(1.0, queue: Queue.mainQueue(), alternate: .single(true))
         |> distinctUntilChanged
         |> beforeNext { value in
             if measure_isFirstTime {
