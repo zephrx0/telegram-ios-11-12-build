@@ -15,13 +15,8 @@ public struct AppUpdateInfo: Equatable {
 extension AppUpdateInfo {
     init?(apiAppUpdate: Api.help.AppUpdate) {
         switch apiAppUpdate {
-            case let .appUpdate(_, _, version, text, entities, _, _, _):
-                // Modified build: never treat an update notice as mandatory, whatever the server says.
-                self.blocking = false
-                self.version = version
-                self.text = text
-                self.entities = messageTextEntitiesFromApiEntities(entities)
-            case .noAppUpdate:
+            case .appUpdate, .noAppUpdate:
+                // Modified build: suppress all server-pushed update screens (mandatory and recurring).
                 return nil
         }
     }
