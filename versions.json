@@ -1,6 +1,6 @@
 {
     "app": "11.12",
     "xcode": "16.2",
-    "bazel": "8.2.1:22ff65b05869f6160e5157b1b425a14a62085d71d8baef571f462b8fe5a703a3",
+    "bazel": "8.2.1:366842d097b7aaf8dba4fff2c3ae333e48b28a9d2b440981183aa4afd8a4bf9f",
     "macos": "15"
 }
