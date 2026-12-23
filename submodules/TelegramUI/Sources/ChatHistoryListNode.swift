@@ -785,7 +785,7 @@ public final class ChatHistoryListNodeImpl: ListView, ChatHistoryNode, ChatHisto
         let presentationData = updatedPresentationData.initial
         self.currentPresentationData = ChatPresentationData(theme: ChatPresentationThemeData(theme: presentationData.theme, wallpaper: presentationData.chatWallpaper), fontSize: presentationData.chatFontSize, strings: presentationData.strings, dateTimeFormat: presentationData.dateTimeFormat, nameDisplayOrder: presentationData.nameDisplayOrder, disableAnimations: true, largeEmoji: presentationData.largeEmoji, chatBubbleCorners: presentationData.chatBubbleCorners, animatedEmojiScale: 1.0)
         
-        self.chatPresentationDataPromise = Promise()
+        self.chatPresentationDataPromise = Promise(self.currentPresentationData)
         
         self.prefetchManager = InChatPrefetchManager(context: context)
         
@@ -1524,8 +1524,8 @@ public final class ChatHistoryListNodeImpl: ListView, ChatHistoryNode, ChatHisto
         
         let chatHistoryEntriesForViewState = Atomic<ChatHistoryEntriesForViewState>(value: ChatHistoryEntriesForViewState())
         
-        let animatedEmojiStickers: Signal<[String: [StickerPackItem]], NoError> = context.animatedEmojiStickers
-        let additionalAnimatedEmojiStickers = context.additionalAnimatedEmojiStickers
+        let animatedEmojiStickers: Signal<[String: [StickerPackItem]], NoError> = .single([:]) |> then(context.animatedEmojiStickers)
+        let additionalAnimatedEmojiStickers: Signal<[String: [Int: StickerPackItem]], NoError> = .single([:]) |> then(context.additionalAnimatedEmojiStickers)
         
         let previousHistoryAppearsCleared = self.previousHistoryAppearsCleared
                 
@@ -1592,12 +1592,12 @@ public final class ChatHistoryListNodeImpl: ListView, ChatHistoryNode, ChatHisto
             customThreadOutgoingReadState = .single(nil)
         }
         
-        let availableReactions: Signal<AvailableReactions?, NoError> = (context as! AccountContextImpl).availableReactions
-        let availableMessageEffects: Signal<AvailableMessageEffects?, NoError> = (context as! AccountContextImpl).availableMessageEffects
+        let availableReactions: Signal<AvailableReactions?, NoError> = .single(nil) |> then((context as! AccountContextImpl).availableReactions)
+        let availableMessageEffects: Signal<AvailableMessageEffects?, NoError> = .single(nil) |> then((context as! AccountContextImpl).availableMessageEffects)
         
         let savedMessageTags: Signal<SavedMessageTags?, NoError>
         if chatLocation.peerId == self.context.account.peerId {
-            savedMessageTags = context.engine.stickers.savedMessageTagData()
+            savedMessageTags = .single(nil) |> then(context.engine.stickers.savedMessageTagData())
         } else {
             savedMessageTags = .single(nil)
         }
@@ -1655,7 +1655,7 @@ public final class ChatHistoryListNodeImpl: ListView, ChatHistoryNode, ChatHisto
         
         let translationState: Signal<ChatTranslationState?, NoError>
         if let peerId = chatLocation.peerId, peerId.namespace != Namespaces.Peer.SecretChat && peerId != context.account.peerId && subject != .scheduledMessages {
-            translationState = chatTranslationState(context: context, peerId: peerId, threadId: self.chatLocation.threadId)
+            translationState = .single(nil) |> then(chatTranslationState(context: context, peerId: peerId, threadId: self.chatLocation.threadId))
         } else {
             translationState = .single(nil)
         }
@@ -1692,16 +1692,16 @@ public final class ChatHistoryListNodeImpl: ListView, ChatHistoryNode, ChatHisto
         
         let recommendedChannels: Signal<RecommendedChannels?, NoError>
         if let peerId = self.chatLocation.peerId, peerId.namespace == Namespaces.Peer.CloudChannel {
-            recommendedChannels = self.context.engine.peers.recommendedChannels(peerId: peerId)
+            recommendedChannels = .single(nil) |> then(self.context.engine.peers.recommendedChannels(peerId: peerId))
         } else {
             recommendedChannels = .single(nil)
         }
         
         let audioTranscriptionTrial = self.context.engine.data.subscribe(TelegramEngine.EngineData.Item.Configuration.AudioTranscriptionTrial())
         
-        let chatThemes = self.context.engine.themes.getChatThemes(accountManager: self.context.sharedContext.accountManager)
+        let chatThemes = .single([]) |> then(self.context.engine.themes.getChatThemes(accountManager: self.context.sharedContext.accountManager))
         
-        let deviceContactsNumbers = self.context.sharedContext.deviceContactPhoneNumbers.get()
+        let deviceContactsNumbers = (.single(Set()) |> then(self.context.sharedContext.deviceContactPhoneNumbers.get()))
         |> distinctUntilChanged
         
         let premiumConfiguration = PremiumConfiguration.with(appConfiguration: self.context.currentAppConfiguration.with { $0 })
