@@ -1,116 +1,52 @@
-# Telegram iOS Source Code Compilation Guide
+# Telegram iOS 11.12 РґР»СЏ iOS 12
 
-We welcome all developers to use our API and source code to create applications on our platform.
-There are several things we require from **all developers** for the moment.
+РќРµРѕС„РёС†РёР°Р»СЊРЅР°СЏ СЃР±РѕСЂРєР° [Telegram-iOS](https://github.com/TelegramMessenger/Telegram-iOS) 11.12 РґР»СЏ СЃС‚Р°СЂС‹С… СѓСЃС‚СЂРѕР№СЃС‚РІ (arm64, iOS 12.0+) СЃ РёСЃРїСЂР°РІР»РµРЅРЅС‹РјРё С‡Р°С‚Р°РјРё Рё РѕС‚РєР»СЋС‡С‘РЅРЅС‹Рј СЌРєСЂР°РЅРѕРј РѕР±РЅРѕРІР»РµРЅРёСЏ.
 
-# Creating your Telegram Application
+> РџСЂРѕРµРєС‚ РЅРµ СЃРІСЏР·Р°РЅ СЃ Telegram Рё РЅРµ РїРѕРґРґРµСЂР¶РёРІР°РµС‚СЃСЏ РёРј.
 
-1. [**Obtain your own api_id**](https://core.telegram.org/api/obtaining_api_id) for your application.
-2. Please **do not** use the name Telegram for your app — or make sure your users understand that it is unofficial.
-3. Kindly **do not** use our standard logo (white paper plane in a blue circle) as your app's logo.
-3. Please study our [**security guidelines**](https://core.telegram.org/mtproto/security_guidelines) and take good care of your users' data and privacy.
-4. Please remember to publish **your** code too in order to comply with the licences.
+Р РµРїРѕР·РёС‚РѕСЂРёР№ СЃР±РѕСЂРєРё: https://github.com/zephrx0/telegram-ios-11-12-build (РїСѓР±Р»РёС‡РЅС‹Р№).
 
-# Quick Compilation Guide
+## Р§С‚Рѕ РёСЃРїСЂР°РІР»РµРЅРѕ
 
-## Get the Code
+**Р­РєСЂР°РЅС‹ РѕР±РЅРѕРІР»РµРЅРёСЏ.** РЎРµСЂРІРµСЂРЅС‹Рµ СѓРІРµРґРѕРјР»РµРЅРёСЏ РѕР± РѕР±РЅРѕРІР»РµРЅРёРё РїРѕР»РЅРѕСЃС‚СЊСЋ РѕС‚РєР»СЋС‡РµРЅС‹ (`AppUpdateInfo` РЅРµ СЃРѕР·РґР°С‘С‚СЃСЏ РЅРё РґР»СЏ РѕР±СЏР·Р°С‚РµР»СЊРЅРѕРіРѕ, РЅРё РґР»СЏ РѕР±С‹С‡РЅРѕРіРѕ Р°РїРґРµР№С‚Р°), РєРЅРѕРїРєР° `Skip` РґРѕСЃС‚СѓРїРЅР° РІСЃРµРіРґР°. Р‘РѕР»СЊС€Рµ РЅРёРєР°РєРёС… РІСЃРїР»С‹РІР°СЋС‰РёС… РѕРєРѕРЅ РїСЂРё Р·Р°РїСѓСЃРєРµ.
 
-```
-git clone --recursive -j8 https://github.com/TelegramMessenger/Telegram-iOS.git
-```
+**Р§Р°С‚ РЅРµ РѕС‚РєСЂС‹РІР°РµС‚СЃСЏ.** Р­РєСЂР°РЅ С‡Р°С‚Р° Р±РѕР»СЊС€Рµ РЅРµ Р¶РґС‘С‚ РіРѕС‚РѕРІРЅРѕСЃС‚Рё РѕР±РѕРµРІ (`wallpaperReady` СѓР±СЂР°РЅ РёР· СѓСЃР»РѕРІРёСЏ), Р° РѕР¶РёРґР°РЅРёРµ РіРѕС‚РѕРІРЅРѕСЃС‚Рё РєРѕРЅС‚РµРЅС‚Р° Рё РёС‚РѕРіРѕРІРѕР№ РіРѕС‚РѕРІРЅРѕСЃС‚Рё РѕРіСЂР°РЅРёС‡РµРЅРѕ С‚Р°Р№РјР°СѓС‚РѕРј РІ 1 СЃРµРєСѓРЅРґСѓ.
 
-## Setup Xcode
+**Р‘РµР»С‹Р№ СЌРєСЂР°РЅ РІРјРµСЃС‚Рѕ СЃРѕРѕР±С‰РµРЅРёР№.** РСЃС‚РѕСЂРёСЏ С‡Р°С‚Р° СЃС‚СЂРѕРёС‚СЃСЏ С‡РµСЂРµР· `combineLatest`, РєРѕС‚РѕСЂС‹Р№ РјРѕР»С‡РёС‚, РїРѕРєР° РєР°Р¶РґС‹Р№ СЃРёРіРЅР°Р» РЅРµ РѕС‚РґР°СЃС‚ С…РѕС‚СЏ Р±С‹ РѕРґРЅРѕ Р·РЅР°С‡РµРЅРёРµ. РЎРёРіРЅР°Р»С‹ С‚РµРј, СЂРµР°РєС†РёР№, СЌС„С„РµРєС‚РѕРІ, СЃС‚РёРєРµСЂРѕРІ Рё РґСЂСѓРіРёС… РґР°РЅРЅС‹С… С‚РµРїРµСЂСЊ РїРѕР»СѓС‡Р°СЋС‚ РЅР°С‡Р°Р»СЊРЅРѕРµ Р·РЅР°С‡РµРЅРёРµ, РїРѕСЌС‚РѕРјСѓ С‡Р°С‚ СЂРёСЃСѓРµС‚СЃСЏ РёР· Р»РѕРєР°Р»СЊРЅРѕР№ Р±Р°Р·С‹, Р° РѕСЃС‚Р°Р»СЊРЅРѕРµ РїРѕРґРіСЂСѓР¶Р°РµС‚СЃСЏ РїРѕР·Р¶Рµ.
 
-Install Xcode (directly from https://developer.apple.com/download/applications or using the App Store).
+**РћР±РѕРё Рё С‚РµРјР° Р±РµР· РєСЌС€Р°.** Р•СЃР»Рё РєСЌС€РёСЂРѕРІР°РЅРЅС‹С… РґР°РЅРЅС‹С… СЃРѕР±РµСЃРµРґРЅРёРєР° РЅРµС‚, РїСЂРѕРјРёСЃС‹ РѕР±РѕРµРІ Рё СЌРјРѕРґР·Рё-С‚РµРјС‹ РїРѕР»СѓС‡Р°СЋС‚ РїСѓСЃС‚РѕРµ Р·РЅР°С‡РµРЅРёРµ РІРјРµСЃС‚Рѕ РІРµС‡РЅРѕРіРѕ РѕР¶РёРґР°РЅРёСЏ.
 
-## Adjust Configuration
+## РЈСЃС‚Р°РЅРѕРІРєР°
 
-1. Generate a random identifier:
-```
-openssl rand -hex 8
-```
-2. Create a new Xcode project. Use `Telegram` as the Product Name. Use `org.{identifier from step 1}` as the Organization Identifier.
-3. Open `Keychain Access` and navigate to `Certificates`. Locate `Apple Development: your@email.address (XXXXXXXXXX)` and double tap the certificate. Under `Details`, locate `Organizational Unit`. This is the Team ID.
-4. Edit `build-system/template_minimal_development_configuration.json`. Use data from the previous steps.
+1. РћС‚РєСЂРѕР№ РІРєР»Р°РґРєСѓ **Actions**, РІС‹Р±РµСЂРё РїРѕСЃР»РµРґРЅРёР№ СѓСЃРїРµС€РЅС‹Р№ Р·Р°РїСѓСЃРє (РїРѕСЃР»РµРґРЅРёР№ РёР·РІРµСЃС‚РЅС‹Р№ вЂ” `Telegram-iOS-11.12-2541`) Рё СЃРєР°С‡Р°Р№ Р°СЂС‚РµС„Р°РєС‚ `Telegram-iOS-11.12-*` (С…СЂР°РЅРёС‚СЃСЏ 30 РґРЅРµР№).
+2. Р Р°СЃРїР°РєСѓР№ Р°СЂС…РёРІ Рё СѓСЃС‚Р°РЅРѕРІРё `Telegram.ipa`.
 
-## Generate an Xcode project
+IPA РїРѕРґРїРёСЃР°РЅ С‚РµСЃС‚РѕРІС‹Рј (fake) СЃРµСЂС‚РёС„РёРєР°С‚РѕРј. Р”Р»СЏ СѓСЃС‚Р°РЅРѕРІРєРё РЅСѓР¶РµРЅ РґР¶РµР№Р»Р±СЂРµР№Рє СЃ AppSync Unified РёР»Рё РїРµСЂРµРїРѕРґРїРёСЃСЊ СЃРІРѕРёРј СЃРµСЂС‚РёС„РёРєР°С‚РѕРј. РџРѕСЃР»Рµ РїРµСЂРµРїРѕРґРїРёСЃРё СЂР°СЃС€РёСЂРµРЅРёСЏ Рё push-СѓРІРµРґРѕРјР»РµРЅРёСЏ РјРѕРіСѓС‚ РЅРµ СЂР°Р±РѕС‚Р°С‚СЊ.
 
-```
-python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
-    generateProject \
-    --configurationPath=build-system/template_minimal_development_configuration.json \
-    --xcodeManagedCodesigning
+РЎРµСЃСЃРёРё Telegram РїСЂРё РїРµСЂРµСѓСЃС‚Р°РЅРѕРІРєРµ СЃРѕС…СЂР°РЅСЏСЋС‚СЃСЏ: РєР»СЋС‡ Р°РІС‚РѕСЂРёР·Р°С†РёРё Р¶РёРІС‘С‚ РІ keychain Рё РЅРµ СѓРґР°Р»СЏРµС‚СЃСЏ РІРјРµСЃС‚Рµ СЃ РїСЂРёР»РѕР¶РµРЅРёРµРј.
+
+## РЎР±РѕСЂРєР°
+
+РЎР±РѕСЂРєР° РёРґС‘С‚ РІ GitHub Actions (`.github/workflows/build.yml`): Xcode 16.4, Bazel 8.2.1. Р—Р°РїСѓСЃРєР°РµС‚СЃСЏ РїСЂРё РїСѓС€Рµ РІ `main` РёР»Рё РІСЂСѓС‡РЅСѓСЋ С‡РµСЂРµР· **Run workflow**. Р Р°РЅРЅРµСЂ РІС‹Р±РёСЂР°РµС‚СЃСЏ РІ workflow: `macos-15` (arm64) РёР»Рё `macos-15-intel`; arm64-СЂР°РЅРЅРµСЂС‹ GitHub РІС‹РґР°С‘С‚ СЃ РїРµСЂРµР±РѕСЏРјРё.
+
+```bash
+git clone --recursive https://github.com/zephrx0/telegram-ios-11-12-build.git
 ```
 
-# Advanced Compilation Guide
+РћСЃРѕР±РµРЅРЅРѕСЃС‚Рё РѕРєСЂСѓР¶РµРЅРёСЏ, СѓР¶Рµ РїРѕРїСЂР°РІР»РµРЅРЅС‹Рµ РІ СЂРµРїРѕР·РёС‚РѕСЂРёРё:
 
-## Xcode
+- РїСЂРѕРІРµСЂРєР° SHA256 РґР»СЏ Bazel РЅР° darwin-arm64 РѕС‚РєР»СЋС‡РµРЅР°: РІ `versions.json` РѕРґРёРЅ С…РµС€, Р° Р±РёРЅР°СЂРЅРёРєРё x86_64 Рё arm64 СЂР°Р·РЅС‹Рµ;
+- С„РµР№РєРѕРІС‹Рµ provisioning-РїСЂРѕС„РёР»Рё РїРµСЂРµРїРѕРґРїРёСЃР°РЅС‹ self-signed identity РёР· `build-system/fake-codesigning/certs`, СЃРµСЂС‚РёС„РёРєР°С‚ РґРѕР±Р°РІР»РµРЅ РІ РґРѕРІРµСЂРµРЅРЅС‹Рµ РІ СЂР°РјРєР°С… СЃР±РѕСЂРєРё;
+- IPA Рё dSYM Р·Р°Р±РёСЂР°СЋС‚СЃСЏ РЅР°РїСЂСЏРјСѓСЋ РёР· `bazel-bin/Telegram/`.
 
-1. Copy and edit `build-system/appstore-configuration.json`.
-2. Copy `build-system/fake-codesigning`. Create and download provisioning profiles, using the `profiles` folder as a reference for the entitlements.
-3. Generate an Xcode project:
-```
-python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
-    generateProject \
-    --configurationPath=configuration_from_step_1.json \
-    --codesigningInformationPath=directory_from_step_2
-```
+Р”Р»СЏ Р»РѕРєР°Р»СЊРЅРѕР№ СЃР±РѕСЂРєРё СЃРјРѕС‚СЂРё [РёРЅСЃС‚СЂСѓРєС†РёСЋ РѕСЂРёРіРёРЅР°Р»СЊРЅРѕРіРѕ СЂРµРїРѕР·РёС‚РѕСЂРёСЏ](https://github.com/TelegramMessenger/Telegram-iOS#readme). РЎРІРѕРё `api_id` Рё `api_hash` РїРѕР»СѓС‡Рё РЅР° [my.telegram.org](https://my.telegram.org) Рё РІРїРёС€Рё РІ `build-system/appstore-configuration.json`.
 
-## IPA
+## РћРіСЂР°РЅРёС‡РµРЅРёСЏ
 
-1. Repeat the steps from the previous section. Use distribution provisioning profiles.
-2. Run:
-```
-python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
-    build \
-    --configurationPath=...see previous section... \
-    --codesigningInformationPath=...see previous section... \
-    --buildNumber=100001 \
-    --configuration=release_arm64
-```
+- TL-СЃС…РµРјР° РѕСЃС‚Р°Р»Р°СЃСЊ РѕС‚ 11.12: РЅРѕРІС‹Рµ С‚РёРїС‹ СЃРѕРѕР±С‰РµРЅРёР№ Рё РјРµРґРёР° РјРѕРіСѓС‚ РЅРµ РѕС‚РѕР±СЂР°Р¶Р°С‚СЊСЃСЏ.
+- РќРѕРІС‹С… С„СѓРЅРєС†РёР№ РёР· СЃРІРµР¶РёС… РІРµСЂСЃРёР№ Telegram Р·РґРµСЃСЊ РЅРµС‚.
+- РћР±РЅРѕРІР»РµРЅРёСЏ Р±РµР·РѕРїР°СЃРЅРѕСЃС‚Рё РёР· РЅРѕРІС‹С… РІРµСЂСЃРёР№ РЅРµ РїРµСЂРµРЅРµСЃРµРЅС‹.
 
-# FAQ
+## Р‘Р»Р°РіРѕРґР°СЂРЅРѕСЃС‚Рё Рё Р»РёС†РµРЅР·РёСЏ
 
-## Xcode is stuck at "build-request.json not updated yet"
-
-Occasionally, you might observe the following message in your build log:
-```
-"/Users/xxx/Library/Developer/Xcode/DerivedData/Telegram-xxx/Build/Intermediates.noindex/XCBuildData/xxx.xcbuilddata/build-request.json" not updated yet, waiting...
-```
-
-Should this occur, simply cancel the ongoing build and initiate a new one.
-
-## Telegram_xcodeproj: no such package 
-
-Following a system restart, the auto-generated Xcode project might encounter a build failure accompanied by this error:
-```
-ERROR: Skipping '@rules_xcodeproj_generated//generator/Telegram/Telegram_xcodeproj:Telegram_xcodeproj': no such package '@rules_xcodeproj_generated//generator/Telegram/Telegram_xcodeproj': BUILD file not found in directory 'generator/Telegram/Telegram_xcodeproj' of external repository @rules_xcodeproj_generated. Add a BUILD file to a directory to mark it as a package.
-```
-
-If you encounter this issue, re-run the project generation steps in the README.
-
-
-# Tips
-
-## Codesigning is not required for simulator-only builds
-
-Add `--disableProvisioningProfiles`:
-```
-python3 build-system/Make/Make.py \
-    --cacheDir="$HOME/telegram-bazel-cache" \
-    generateProject \
-    --configurationPath=path-to-configuration.json \
-    --codesigningInformationPath=path-to-provisioning-data \
-    --disableProvisioningProfiles
-```
-
-## Versions
-
-Each release is built using a specific Xcode version (see `versions.json`). The helper script checks the versions of the installed software and reports an error if they don't match the ones specified in `versions.json`. It is possible to bypass these checks:
-
-```
-python3 build-system/Make/Make.py --overrideXcodeVersion build ... # Don't check the version of Xcode
-```
+РћСЃРЅРѕРІР°РЅРѕ РЅР° РѕС‚РєСЂС‹С‚РѕРј РєРѕРґРµ [TelegramMessenger/Telegram-iOS](https://github.com/TelegramMessenger/Telegram-iOS). РЈСЃР»РѕРІРёСЏ Р»РёС†РµРЅР·РёРё РЅР°СЃР»РµРґСѓСЋС‚СЃСЏ РѕС‚ РѕСЂРёРіРёРЅР°Р»Р° Рё РµРіРѕ Р·Р°РІРёСЃРёРјРѕСЃС‚РµР№.
