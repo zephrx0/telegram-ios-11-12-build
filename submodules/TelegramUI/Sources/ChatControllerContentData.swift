@@ -2151,6 +2151,9 @@ extension ChatControllerImpl {
                         
                         strongSelf.chatThemeEmoticonPromise.set(.single(themeEmoticon))
                         strongSelf.chatWallpaperPromise.set(.single(chatWallpaper))
+                    } else {
+                        strongSelf.chatThemeEmoticonPromise.set(.single(nil))
+                        strongSelf.chatWallpaperPromise.set(.single(nil))
                     }
                     
                     var pinnedMessageId: MessageId?
